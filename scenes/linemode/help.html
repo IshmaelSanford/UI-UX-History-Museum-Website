@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Web UI Time Museum - Help</title>
+    <link rel="icon" href="../../assets/vista_personalization.ico">
+    <link rel="stylesheet" href="css/linemode.css">
+</head>
+<body>
+    <div class="container">
+        <div id="terminal-wrapper">
+            <div id="terminal-output">
+                <h1>Help</h1>
+                <p>Welcome to the Web UI Time Museum's Line Mode Browser simulation.</p>
+                <p>To navigate, you can type the reference number in brackets (e.g., "1") or click the corresponding link.</p>
+                <p>Available commands:</p>
+                <dl>
+                    <dt>&lt;number&gt;</dt>
+                    <dd>Type a number to follow a reference link (e.g., "1").</dd>
+                    <dt>Back</dt>
+                    <dd>Go back to the previous page.</dd>
+                    <dt>Quit</dt>
+                    <dd>Exit the browser (not fully implemented).</dd>
+                    <dt>Help</dt>
+                    <dd>Show this help message.</dd>
+                </dl>
+                <p><a href="index.html" data-ref="1">Return to Home[1]</a></p>
+            </div>
+        </div>
+        
+        <div id="status-line">
+            <span class="status-left">S1 ECHO</span>
+            <span class="status-right">NUM (1,025,036)</span>
+        </div>
+
+        <form id="command">
+            <span class="cmd-prompt">&lt;ref.number&gt;, Back, Quit, or Help: </span>
+            <input type="text" id="cmd-input" autocomplete="off" autofocus>
+        </form>
+    </div>
+    <script src="js/linemode.js" defer></script>
+</body>
+</html>
