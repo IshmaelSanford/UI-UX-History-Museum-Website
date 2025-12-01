@@ -151,6 +151,49 @@
         }
     }
 
+    // --- CRT Shutdown Logic ---
+    function initiateShutdown(targetUrl) {
+        // Check if running in iframe (XP scene)
+        if (window.parent !== window) {
+             printOutput("Launching Internet Explorer...");
+             setTimeout(() => {
+                 window.parent.postMessage({ type: 'open-window', target: 'win-ie' }, '*');
+             }, 500);
+             return;
+        }
+
+        // If targetUrl is not passed (e.g. from command line), get it
+        if (!targetUrl) {
+            const link = document.querySelector('a[data-ref="4"]');
+            targetUrl = link ? link.href : '../geocities/index.html';
+        }
+
+        // Disable input
+        if (cmdInput) cmdInput.disabled = true;
+        
+        const lines = [
+            "Initiating shutdown sequence...",
+            "Disconnecting from CERN-HTTPD...",
+            "Closing socket connection...",
+            "See you in the 90s..."
+        ];
+
+        let delay = 0;
+        lines.forEach((line, index) => {
+            setTimeout(() => {
+                printOutput(line);
+            }, delay);
+            delay += 800;
+        });
+
+        setTimeout(() => {
+            document.body.classList.add('crt-off');
+            setTimeout(() => {
+                window.location.href = targetUrl;
+            }, 600); // Wait for animation
+        }, delay + 500);
+    }
+
     // --- Command Line Logic ---
     function handleCommand(e) {
         e.preventDefault();
@@ -182,6 +225,12 @@
         // Number reference
         if (/^\d+$/.test(val)) {
             const refId = val;
+            
+            if (refId === '4') {
+                initiateShutdown();
+                return;
+            }
+
             const link = document.querySelector(`a[data-ref="${refId}"]`);
             if (link) {
                 window.location.href = link.href;
@@ -391,13 +440,30 @@
     }
 
     function handleTheme(args) {
-        const root = document.documentElement;
+        let theme = 'default';
         if (args.includes('--light')) {
+            theme = 'light';
+        } else if (args.includes('--coffee')) {
+            theme = 'coffee';
+        } else if (args.includes('--blue')) {
+            theme = 'blue';
+        }
+        
+        applyTheme(theme);
+        localStorage.setItem('linemode-theme', theme);
+    }
+
+    function applyTheme(theme) {
+        const root = document.documentElement;
+        if (theme === 'light') {
             root.style.setProperty('--term-bg', '#ffffff');
             root.style.setProperty('--term-green', '#000000');
-        } else if (args.includes('--coffee')) {
+        } else if (theme === 'coffee') {
             root.style.setProperty('--term-bg', '#3c2f2f');
             root.style.setProperty('--term-green', '#d4b483');
+        } else if (theme === 'blue') {
+            root.style.setProperty('--term-bg', '#0000ff');
+            root.style.setProperty('--term-green', '#ffffff');
         } else {
             root.style.setProperty('--term-bg', 'black');
             root.style.setProperty('--term-green', 'hsl(150, 100%, 50%)');
@@ -576,6 +642,22 @@
 
     // --- Initialization ---
     document.addEventListener('DOMContentLoaded', () => {
+        // Load theme
+        const savedTheme = localStorage.getItem('linemode-theme');
+        if (savedTheme) {
+            applyTheme(savedTheme);
+        }
+
+        // Intercept link clicks
+        document.querySelectorAll('a[data-ref]').forEach(link => {
+            link.addEventListener('click', (e) => {
+                if (link.getAttribute('data-ref') === '4') {
+                    e.preventDefault();
+                    initiateShutdown(link.href);
+                }
+            });
+        });
+
         // Setup command form
         if (commandForm) {
             commandForm.addEventListener('submit', handleCommand);

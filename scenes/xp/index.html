@@ -72,8 +72,22 @@
                     <div class="paint-toolbar">
                         <button id="tool-pencil">Pencil</button>
                         <button id="tool-eraser">Eraser</button>
+                        <button id="tool-fill">Fill</button>
+                        <button id="tool-undo">Undo</button>
                         <button id="tool-clear">Clear Image</button>
                         <button id="tool-save">Save</button>
+                        <div class="separator" style="width: 1px; background: #ccc; margin: 0 5px;"></div>
+                        <label for="brush-size" style="font-size: 11px;">Size:</label>
+                        <input type="range" id="brush-size" min="1" max="50" value="2" style="width: 60px;">
+                        <div class="separator" style="width: 1px; background: #ccc; margin: 0 5px;"></div>
+                        <label for="color-picker" style="font-size: 11px;">Color:</label>
+                        <input type="color" id="color-picker" value="#000000" style="width: 30px; height: 20px; padding: 0; border: none;">
+                        
+                        <div style="display: flex; align-items: center; gap: 2px; margin-left: 5px;">
+                            <span style="font-size: 10px;">R:</span><input type="number" id="color-r" min="0" max="255" value="0" style="width: 35px;">
+                            <span style="font-size: 10px;">G:</span><input type="number" id="color-g" min="0" max="255" value="0" style="width: 35px;">
+                            <span style="font-size: 10px;">B:</span><input type="number" id="color-b" min="0" max="255" value="0" style="width: 35px;">
+                        </div>
                     </div>
                     <div class="paint-canvas-area">
                         <canvas id="paint-canvas"></canvas>
@@ -253,5 +267,6 @@ cmd              : List commands
             12:00 PM
         </div>
     </div>
+    <div id="cursor-indicator" style="position: fixed; pointer-events: none; border: 1px solid #000; border-radius: 50%; transform: translate(-50%, -50%); display: none; z-index: 999999;"></div>
 </body>
 </html>

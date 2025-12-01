@@ -117,8 +117,12 @@
         (function() {
             // Loading Animation
             const overlay = document.getElementById('loading-overlay');
+            const contentArea = document.querySelector('.content-area');
             const bar = document.querySelector('.loading-bar');
             let progress = 0;
+            
+            // Disable scroll initially
+            if (contentArea) contentArea.style.overflow = 'hidden';
             
             const interval = setInterval(() => {
                 progress += Math.random() * 10;
@@ -127,6 +131,8 @@
                     clearInterval(interval);
                     setTimeout(() => {
                         overlay.style.display = 'none';
+                        // Re-enable scroll
+                        if (contentArea) contentArea.style.overflow = 'auto';
                     }, 200);
                 }
                 bar.style.width = progress + '%';
@@ -181,6 +187,19 @@
                     coinImg.remove();
                 });
             });
+
+            // Disable XP link if running in iframe (XP scene)
+            if (window.parent !== window) {
+                const xpLink = document.querySelector('a[href="../xp/index.html"]');
+                if (xpLink) {
+                    xpLink.href = "javascript:void(0)";
+                    xpLink.style.opacity = "0.5";
+                    xpLink.style.cursor = "default";
+                    xpLink.textContent = "ALREADY THERE!!!";
+                    xpLink.classList.remove('click-me'); // Stop blinking
+                    xpLink.style.animation = "none";
+                }
+            }
         })();
     </script>
 </body>

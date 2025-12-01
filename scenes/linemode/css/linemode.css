@@ -176,3 +176,27 @@ body.booting {
 #input-display {
     white-space: pre;
 }
+
+/* CRT Shut-off Animation */
+@keyframes turn-off {
+  0% {
+    transform: scale(1, 1.3) translate3d(0, 0, 0);
+    filter: brightness(1);
+    opacity: 1;
+  }
+  60% {
+    transform: scale(1.3, 0.001) translate3d(0, 0, 0);
+    filter: brightness(10);
+  }
+  100% {
+    animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+    transform: scale(0, 0.001) translate3d(0, 0, 0);
+    filter: brightness(50);
+    opacity: 0;
+  }
+}
+
+body.crt-off {
+    animation: turn-off 0.55s cubic-bezier(0.23, 1, 0.32, 1);
+    animation-fill-mode: forwards;
+}

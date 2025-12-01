@@ -129,6 +129,7 @@ p {
     align-items: center;
     z-index: 1000;
     border: 2px outset white;
+    overflow: hidden;
 }
 
 .loading-bar-container {
